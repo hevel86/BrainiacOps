@@ -1,5 +1,7 @@
 # Talos Node Management
 
+> For the TOPF migration draft and offline validation, see [TOPF.md](TOPF.md). The Talhelper steps below are historical for Talos 1.14.
+
 This document provides comprehensive guidance for managing the Talos Linux cluster `talos-rao`, including adding new nodes, understanding the configuration structure, and performing upgrades.
 
 ## Table of Contents

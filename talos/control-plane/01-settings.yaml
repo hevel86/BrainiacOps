@@ -1,0 +1,92 @@
+machine:
+  kernel:
+    modules:
+      - name: nct6775
+  features:
+    apidCheckExtKeyUsage: true
+    diskQuotaSupport: true
+    kubernetesTalosAPIAccess:
+      allowedKubernetesNamespaces:
+      - system-upgrade
+      allowedRoles:
+      - os:admin
+      enabled: true
+    rbac: true
+---
+apiVersion: v1alpha1
+kind: TimeSyncConfig
+ntp:
+  servers:
+  - time.cloudflare.com
+  - 0.us.pool.ntp.org
+  - 1.us.pool.ntp.org
+---
+apiVersion: v1alpha1
+kind: DHCPv4Config
+name: enp2s0f1np1
+---
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+link: enp2s0f1np1
+name: 10.0.0.30
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: longhorn
+provisioning:
+  diskSelector:
+    match: disk.size >= 1500000000000u && !system_disk
+  grow: true
+  maxSize: 2TB
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.transport == "nvme" && disk.size <= 600000000000u
+  wipe: true
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  node.kubernetes.io/exclude-from-external-load-balancers:
+    $patch: delete
+taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
+---
+apiVersion: v1alpha1
+certExtraSANs:
+- 10.0.0.34
+- 10.0.0.35
+- 10.0.0.36
+kind: KubeAPIServerConfig
+---
+apiVersion: v1alpha1
+extraArgs:
+  bind-address: 0.0.0.0
+kind: KubeControllerManagerConfig
+---
+apiVersion: v1alpha1
+extraArgs:
+  bind-address: 0.0.0.0
+kind: KubeSchedulerConfig
+---
+apiVersion: v1alpha1
+config:
+  metricsBindAddress: 0.0.0.0:10249
+kind: KubeProxyConfig
+---
+apiVersion: v1alpha1
+configuration:
+  apiVersion: pod-security.admission.config.k8s.io/v1alpha1
+  defaults:
+    audit: restricted
+    audit-version: latest
+    enforce: privileged
+    enforce-version: latest
+    warn: restricted
+    warn-version: latest
+  kind: PodSecurityConfiguration
+kind: KubeAdmissionControlConfig
+name: PodSecurity

@@ -18,7 +18,7 @@
     'kubernetes/bootstrap/**',
     '.github/workflows/**',
     '.mise.toml',
-    'talos/talconfig.yaml',
+    'talos/topf.yaml',
   ],
   enabledManagers: [
     'github-actions',
@@ -37,16 +37,14 @@
     'dependencies',
     'renovate',
   ],
-  dependencyDashboard: {
-    enabled: true,
-    autoclose: true,
-    title: 'Renovate Dependency Dashboard',
-    labels: [
-      'dependencies',
-      'renovate',
-      'dashboard',
-    ],
-  },
+  dependencyDashboard: true,
+  dependencyDashboardAutoclose: true,
+  dependencyDashboardTitle: 'Renovate Dependency Dashboard',
+  dependencyDashboardLabels: [
+    'dependencies',
+    'renovate',
+    'dashboard',
+  ],
   assignees: [
     'hevel86',
   ],
@@ -75,7 +73,6 @@
       description: 'Process custom dependencies with # renovate: comments',
       managerFilePatterns: [
         '/^kubernetes/(apps|games|infrastructure)/.*\\.ya?ml$/',
-        '/^talos/talconfig\\.ya?ml$/',
       ],
       matchStrings: [
         '# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)(?: versioning=(?<versioning>[a-z-0-9]+?))?\\s+(?:\\w+:\\s+)+[\'"]?(?<currentValue>[^\\s\'"]+)',
@@ -124,10 +121,11 @@
         '/^\\.mise\\.toml$/',
       ],
       matchStrings: [
-        '"aqua:budimanjojo/talhelper" = "(?<currentValue>[^"]+)"',
+        '"aqua:postfinance/topf" = "(?<currentValue>[^"]+)"',
       ],
-      datasourceTemplate: 'github-tags',
-      depNameTemplate: 'budimanjojo/talhelper',
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'postfinance/topf',
+      versioningTemplate: 'semver',
     },
     {
       customType: 'regex',
@@ -227,12 +225,12 @@
     },
     {
       customType: 'regex',
-      description: 'Update Talos version in talconfig.yaml',
+      description: 'Update the cluster-wide Talos version in topf.yaml',
       managerFilePatterns: [
-        '/^talos/talconfig\\.ya?ml$/',
+        'talos/topf.yaml',
       ],
       matchStrings: [
-        'talosVersion:\\s*(?<currentValue>v[0-9.]+)',
+        '(?:^|\\r?\\n)talosVersion:[ \\t]*[\'"]?(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+)[\'"]?[ \\t]*(?:#[^\\r\\n]*)?(?:\\r?\\n|$)',
       ],
       datasourceTemplate: 'github-releases',
       depNameTemplate: 'siderolabs/talos',
@@ -240,12 +238,12 @@
     },
     {
       customType: 'regex',
-      description: 'Update Kubernetes version in talconfig.yaml',
+      description: 'Update the cluster-wide Kubernetes version in topf.yaml',
       managerFilePatterns: [
-        '/^talos/talconfig\\.ya?ml$/',
+        'talos/topf.yaml',
       ],
       matchStrings: [
-        'kubernetesVersion:\\s*(?<currentValue>v[0-9.]+)',
+        '(?:^|\\r?\\n)kubernetesVersion:[ \\t]*[\'"]?(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+)[\'"]?[ \\t]*(?:#[^\\r\\n]*)?(?:\\r?\\n|$)',
       ],
       datasourceTemplate: 'github-releases',
       depNameTemplate: 'kubernetes/kubernetes',
@@ -276,38 +274,6 @@
       groupName: 'tuppr',
     },
     {
-      description: 'Group Kubernetes updates (talconfig)',
-      matchDatasources: [
-        'github-releases',
-      ],
-      matchPackageNames: [
-        'kubernetes/kubernetes',
-      ],
-      matchFileNames: [
-        'talos/talconfig.yaml',
-      ],
-      groupName: 'Kubernetes',
-      automerge: false,
-      labels: [
-        'dependencies',
-        'renovate',
-        'kubernetes',
-      ],
-    },
-    {
-      description: 'Group kubelet image with Kubernetes version updates in talconfig.yaml',
-      matchDatasources: [
-        'docker',
-      ],
-      matchPackageNames: [
-        'ghcr.io/siderolabs/kubelet',
-      ],
-      matchFileNames: [
-        'talos/talconfig.yaml',
-      ],
-      groupName: 'Kubernetes',
-    },
-    {
       description: 'Keep RomM MariaDB on the 12.x release line',
       matchDatasources: [
         'docker',
@@ -329,7 +295,17 @@
       groupSlug: 'patch-updates',
     },
     {
-      description: 'Group Talos CLI, talconfig, and Tuppr upgrade target',
+      description: 'Group TOPF Kubernetes version and Tuppr upgrade target',
+      matchDatasources: ['github-releases', 'docker'],
+      matchPackageNames: ['kubernetes/kubernetes', 'ghcr.io/siderolabs/kubelet'],
+      matchFileNames: ['talos/topf.yaml', 'kubernetes/infrastructure/tuppr/config/kubernetes-upgrade.yaml'],
+      groupName: 'Kubernetes',
+      groupSlug: 'kubernetes',
+      automerge: false,
+      labels: ['dependencies', 'renovate', 'kubernetes'],
+    },
+    {
+      description: 'Group Talos CLI, TOPF Talos version, and Tuppr upgrade target',
       matchDatasources: [
         'github-releases',
       ],
@@ -344,6 +320,15 @@
         'renovate',
         'talos',
       ],
+    },
+    {
+      description: 'Review TOPF CLI updates separately from cluster version changes',
+      matchDatasources: ['github-releases'],
+      matchPackageNames: ['postfinance/topf'],
+      matchFileNames: ['.mise.toml'],
+      groupName: 'TOPF CLI',
+      groupSlug: 'topf-cli',
+      automerge: false,
     },
     {
       description: 'Group Portainer server and agent updates',
