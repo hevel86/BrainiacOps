@@ -6,7 +6,8 @@ SOPS_AGE_KEY_FILE = "{{env.HOME}}/.config/sops/age/keys.txt"
 [tools]
 "aqua:kubernetes/kubectl" = "v1.37.3"
 "aqua:kubernetes-sigs/kustomize" = "kustomize/v5.8.0"
-"aqua:budimanjojo/talhelper" = "v3.1.17"
+"aqua:budimanjojo/talhelper" = "v3.1.17" # Frozen for offline legacy comparison
+"aqua:postfinance/topf" = "v0.6.2"
 "aqua:helm/helm" = "v4.3.2"
 "aqua:siderolabs/talos" = "v1.14.7"
 "aqua:derailed/k9s" = "v0.51.0"
