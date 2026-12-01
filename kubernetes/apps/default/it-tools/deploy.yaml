@@ -25,3 +25,7 @@ spec:
           env:
             - name: TZ
               value: America/New_York
+          resources:
+            requests:
+              cpu: 15m
+              memory: 100Mi
