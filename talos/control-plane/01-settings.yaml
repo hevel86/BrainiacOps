@@ -12,6 +12,11 @@ machine:
       - os:admin
       enabled: true
     rbac: true
+cluster:
+  proxy:
+    extraArgs:
+      # Preserve the legacy bare bind address and kube-proxy's default port.
+      metrics-bind-address: 0.0.0.0
 ---
 apiVersion: v1alpha1
 kind: TimeSyncConfig
@@ -61,6 +66,14 @@ certExtraSANs:
 - 10.0.0.35
 - 10.0.0.36
 kind: KubeAPIServerConfig
+# Talos probes are unauthenticated; the legacy API server did not use them.
+startupProbes: false
+---
+apiVersion: v1alpha1
+kind: KubeAuthenticationConfig
+configuration:
+  anonymous:
+    enabled: false
 ---
 apiVersion: v1alpha1
 extraArgs:
@@ -72,10 +85,22 @@ extraArgs:
   bind-address: 0.0.0.0
 kind: KubeSchedulerConfig
 ---
+$patch: delete
 apiVersion: v1alpha1
-config:
-  metricsBindAddress: 0.0.0.0:10249
 kind: KubeProxyConfig
+---
+$patch: delete
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+---
+$patch: delete
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+---
+$patch: delete
+apiVersion: v1alpha1
+kind: FilesystemTrimConfig
 ---
 apiVersion: v1alpha1
 configuration:
