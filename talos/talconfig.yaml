@@ -69,6 +69,11 @@ controlPlane:
   patches:
     - |-
         machine:
+          kernel:
+            modules:
+              - name: nct6775
+    - |-
+        machine:
           time:
             servers:
               - time.cloudflare.com
