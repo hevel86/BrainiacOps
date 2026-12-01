@@ -86,9 +86,9 @@ BrainiacOps/
 │   ├── storage/                # PersistentVolume definitions for media stack
 │   └── testing/               # Experiments and benchmarks
 ├── talos/                      # Talos Linux cluster configuration
-│   ├── talconfig.yaml         # Source of truth (talhelper input)
+│   ├── topf.yaml              # Active node topology and version targets
 │   ├── talsecret.sops.yaml    # Encrypted secrets (age+SOPS)
-│   ├── clusterconfig/         # Generated configs (gitignored)
+│   ├── render-topf.py         # Local renderer; output stays outside Git
 │   └── README.md              # Comprehensive management guide
 ├── .mise.toml                  # Tool version management
 ├── renovate.json5              # Dependency automation config
@@ -111,17 +111,9 @@ Child app `Application` manifests are expected to carry the Argo CD deletion fin
 
 ### Configuration Workflow
 
-```
-talconfig.yaml + talsecret.sops.yaml
-         ↓
-   talhelper genconfig
-         ↓
-clusterconfig/*.yaml (machine configs)
-         ↓
-   talosctl apply-config
-         ↓
-   Talos Node Configuration
-```
+TOPF renders from `talos/topf.yaml`, its schematic and patches, and the existing encrypted inputs. Follow [the TOPF runbook](talos/TOPF.md) on the trusted admin workstation. The Python wrapper renders and validates offline; `--compare-live` is read-only. Do not use the legacy Talhelper input to generate configs.
+
+A renderer change or Git merge does not authorize a live Talos operation. Before a live change, verify an off-cluster recovery point and get explicit approval for the exact nodes and operation.
 
 ### Talos Factory Installer Pattern
 
@@ -163,37 +155,13 @@ yamllint kubernetes/apps/default/plex/
 
 ### Talos Cluster Management
 
-```bash
-# View node status
-talosctl -n 10.0.0.34 services
-talosctl -n 10.0.0.34 etcd members
-
-# Check disks before installation
-talosctl get disks --nodes 10.0.0.36 --insecure
-
-# Generate machine configs from talconfig.yaml
-cd talos && talhelper genconfig
-
-# Apply config to new node
-talosctl apply-config \
-  --insecure \
-  --nodes 10.0.0.36 \
-  --file clusterconfig/talos-rao-brainiac-02.yaml
-
-# Verify extensions after boot
-talosctl -n 10.0.0.36 get extensions
-
-# Upgrade Talos
-talosctl upgrade \
-  --nodes 10.0.0.35 \
-  --image factory.talos.dev/metal-installer/284a...dcc:v1.11.5
-```
+Use the [Talos node guide](talos/README.md) for read-only checks, enrollment and recovery notes, and the [TOPF runbook](talos/TOPF.md) for generation and comparison. Use the explicit, trusted Talos context; do not apply a rendered config or run an upgrade based on this summary.
 
 ### Secret Management
 
 ```bash
-# Decrypt Talos secrets
-sops -d talos/talsecret.sops.yaml
+# Check decryption without printing the Talos secret bundle
+sops decrypt talos/talsecret.sops.yaml >/dev/null
 
 # Edit encrypted secrets
 sops talos/talsecret.sops.yaml
@@ -370,38 +338,14 @@ Same as apps but:
 
 ### Adding Nodes to Talos Cluster
 
-See `talos/README.md` for detailed guide. Summary:
-
-1. Edit `talos/talconfig.yaml`:
-   - Add node to `nodes` list
-   - Add IP to `additionalApiServerCertSans`
-
-2. Generate configs:
-   ```bash
-   cd talos && talhelper genconfig
-   ```
-
-3. Check disks on new node:
-   ```bash
-   talosctl get disks --nodes 10.0.0.36 --insecure
-   ```
-
-4. Apply config:
-   ```bash
-   talosctl apply-config --insecure --nodes 10.0.0.36 --file clusterconfig/talos-rao-brainiac-02.yaml
-   ```
-
-5. Verify extensions:
-   ```bash
-   talosctl -n 10.0.0.36 get extensions
-   ```
+Use the [node enrollment checklist](talos/README.md#adding-or-replacing-a-node). Update `talos/topf.yaml`, any host-specific patch, and applicable SANs. Review the current renderer's explicit inventory guard, validate the installer and disk selection, and get approval before any live operation.
 
 ### Updating Dependencies
 
 1. Renovate creates PR automatically
 2. GitHub Actions runs kubeconform validation
 3. Review and merge PR
-4. If Talos tools changed: run `talhelper genconfig`
+4. Before merging a Talos/TOPF change, follow the [TOPF validation workflow](talos/TOPF.md); review whether the merge can activate a Tuppr rollout.
 5. If Argo CD version changed: manually run `kubectl apply -k kubernetes/bootstrap/argocd-install`
 
 ## Common Issues
@@ -445,10 +389,10 @@ kustomize build kubernetes/apps/default/myapp | kubeconform -strict -
 
 - `README.md` - Project overview
 - `deployment.md` - **Comprehensive deployment guide (bootstrap, troubleshooting, operations)**
-- `talos/README.md` - **Comprehensive Talos management guide (22KB)**
+- `talos/README.md` - **Talos node management and recovery checklist**
 - `renovate.json5` - Dependency automation strategy
 - `.mise.toml` - Tool versions
-- `talos/talconfig.yaml` - Cluster topology
+- `talos/topf.yaml` - Cluster topology and render targets
 
 ## Quick Reference
 
@@ -463,17 +407,17 @@ kubectl get applications -n argocd -o wide
 # Talos operations
 talosctl -n 10.0.0.34 services
 talosctl -n 10.0.0.34 etcd members
-cd talos && talhelper genconfig
+# Render and test locally using talos/TOPF.md
 
 # Validation
 kustomize build kubernetes/apps/default/myapp | kubeconform -strict -
 yamllint kubernetes/apps/default/myapp/
-sops -d talos/talsecret.sops.yaml
+sops decrypt talos/talsecret.sops.yaml >/dev/null
 ```
 
 ## Summary
 
-BrainiacOps is a GitOps repository where all cluster state is declared in Git. Changes flow: Git → Argo CD → Kubernetes. The system is automation-heavy (Renovate, GitHub Actions, pre-commit hooks) and security-conscious (no secrets in Git). Refer to `talos/README.md` for operational procedures—it contains 22KB of detailed documentation on node management, troubleshooting, and best practices.
+BrainiacOps is a GitOps repository where all cluster state is declared in Git. Changes flow: Git → Argo CD → Kubernetes. The system is automation-heavy (Renovate, GitHub Actions, pre-commit hooks) and security-conscious (no secrets in Git). Refer to `talos/README.md` for operational procedures—see `talos/TOPF.md` for rendering, comparison, and test commands.
 
 **Most common tasks**:
 - Adding apps: Create `kubernetes/apps/default/myapp/app.yaml`

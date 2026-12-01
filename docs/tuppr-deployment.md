@@ -20,7 +20,7 @@ BrainiacOps uses two long-lived upgrade resources instead of creating a new mani
 - One `TalosUpgrade` named `talos-upgrade`
 - One `KubernetesUpgrade` named `kubernetes-upgrade`
 
-Upgrades are normally performed by editing the target version in those manifests and updating `talos/talconfig.yaml` in the same PR so Git remains the source of truth.
+Upgrades are normally performed by editing the target version in those manifests and updating `talos/topf.yaml` in the same PR so Git remains the source of truth.
 
 ## Historical Notes
 
@@ -28,11 +28,7 @@ Upgrades are normally performed by editing the target version in those manifests
 
 During the initial rollout, Service `LoadBalancer` IPs became unreachable because every control-plane node carried the `node.kubernetes.io/exclude-from-external-load-balancers` label. Since this cluster is entirely control-plane nodes, MetalLB had nowhere to announce from.
 
-The fix was:
-
-1. Remove the label patch from `talos/talconfig.yaml`
-2. Regenerate Talos config with `talhelper genconfig`
-3. Apply the new node configuration
+The historical fix removed the exclusion label from the node configuration. The active TOPF control-plane `KubeNodeConfig` patch now keeps it absent. See the [TOPF runbook](../talos/TOPF.md) before preparing any machine-config change.
 
 ### Maintenance Window Phase Validation
 
@@ -154,15 +150,9 @@ kubectl annotate kubernetesupgrade kubernetes-upgrade \
 
 **Status:** Treat this as a historical edge case, not the normal expected path on current Talos and current `tuppr`.
 
-### Do Not Pin `kubelet.image` in talconfig.yaml
+### Keep kubelet tied to `kubernetesVersion`
 
-If `kubelet.image` is explicitly pinned in `talos/talconfig.yaml`, it creates a second source of truth that can undo a `tuppr`-managed Kubernetes upgrade on the next `talhelper genconfig` and apply cycle.
-
-The correct model is:
-
-- `talos/talconfig.yaml` owns `kubernetesVersion`
-- `tuppr` performs the actual rolling Kubernetes upgrade
-- `kubelet.image` should not be independently pinned in Talos patches
+`talos/topf.yaml` owns `kubernetesVersion` for renders. The renderer derives the kubelet image from it; do not add an independent image pin in the patches. Tuppr performs the rolling upgrade based on its own target manifest. Review both sources together and follow the [TOPF runbook](../talos/TOPF.md) for offline validation.
 
 ---
 Created: 2026-02-17

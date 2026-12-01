@@ -77,7 +77,7 @@ Automation is a core principle, with Renovate for dependency updates, GitHub Act
 - `kubernetes/games/`: Holds configurations for game servers, such as Minecraft.
 - `kubernetes/storage/`: Defines PersistentVolumes for the media stack, ensuring data persistence across pod restarts.
 - `kubernetes/testing/`: A sandbox for temporary experiments, benchmark jobs, and validation manifests.
-- `talos/`: Talos Linux cluster configuration. `talconfig.yaml` is the source of truth for node topology and extensions; `talsecret.sops.yaml` holds encrypted cluster secrets; `clusterconfig/` contains generated machine configs (gitignored). See `talos/README.md` for operational procedures.
+- `talos/`: Talos Linux cluster configuration. `topf.yaml` defines nodes and target versions; `schematic.yaml` and the patch directories define extensions and machine settings. See [Talos node management](talos/README.md) and the [TOPF runbook](talos/TOPF.md) for rendering, live comparison, and offline tests.
 - `scripts/`: Helper scripts for cluster operations, Longhorn volume management, IP inventory generation, and DNS cluster management. See `scripts/README.md`.
 - `docs/`: Operational documentation including the deployment guide, Longhorn PVC usage reports, IP address inventory, and runbooks.
 - `.github/workflows/`: Contains CI pipelines, including a `kubeconform` workflow to validate all Kubernetes manifests against their schemas.
@@ -111,7 +111,7 @@ For PHP runtime checks, temporary mitigations, and deployment verification for N
 
 ## Mise En Place Tooling
 
-The repository ships with a [mise](https://mise.jdx.dev/) configuration (`.mise.toml`) that relies on the built-in [aquaproj/aqua](https://aquaproj.github.io/) backend for static CLI downloads—`kubectl`, `kustomize`, `helm`, `talhelper`, `talosctl`, `argocd`, `k9s`, `kubeconform`, `sops`, `age`, and `gh` (GitHub CLI). No manual plugin installs are required. It also wires environment variables for:
+The repository ships with a [mise](https://mise.jdx.dev/) configuration (`.mise.toml`) that relies on the built-in [aquaproj/aqua](https://aquaproj.github.io/) backend for static CLI downloads—`kubectl`, `kustomize`, `helm`, `topf`, `talosctl`, `argocd`, `k9s`, `kubeconform`, `sops`, `age`, and `gh` (GitHub CLI). No manual plugin installs are required. It also wires environment variables for:
 
 - `KUBECONFIG`: points to `~/.kube/config`.
 - `TALOSCONFIG`: points to `~/.talos/config`.

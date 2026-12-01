@@ -156,7 +156,7 @@ mise install
 This installs:
 - kubectl
 - argocd CLI
-- talhelper
+- TOPF (see the [Talos rendering and validation runbook](../talos/TOPF.md))
 - talosctl
 - helm
 - kustomize
