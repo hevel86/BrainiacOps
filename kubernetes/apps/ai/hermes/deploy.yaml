@@ -181,6 +181,9 @@ spec:
             - name: bazarr-api
               mountPath: /var/run/secrets/hermes-bazarr
               readOnly: true
+            - name: skills-github
+              mountPath: /var/run/secrets/hermes-skills-github
+              readOnly: true
           resources:
             requests:
               cpu: 100m
@@ -225,6 +228,11 @@ spec:
               mountPath: /var/run/secrets/kubernetes.io/serviceaccount
               readOnly: true
       volumes:
+        - name: skills-github
+          secret:
+            secretName: hermes-skills-github
+            defaultMode: 288
+            optional: true
         - name: bazarr-api
           secret:
             secretName: hermes-bazarr

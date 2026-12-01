@@ -4,6 +4,7 @@ resources:
   - bitwarden-secrets.yaml
   - homeassistant-bitwarden.yaml
   - bazarr-bitwarden.yaml
+  - skills-bitwarden.yaml
   - deploy.yaml
   - pvc.yaml
   - rbac.yaml
