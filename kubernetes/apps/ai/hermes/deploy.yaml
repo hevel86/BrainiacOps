@@ -181,6 +181,12 @@ spec:
             - name: bazarr-api
               mountPath: /var/run/secrets/hermes-bazarr
               readOnly: true
+            - name: proxmox-api
+              mountPath: /var/run/secrets/hermes-proxmox
+              readOnly: true
+            - name: proxmox-ca
+              mountPath: /etc/hermes/proxmox
+              readOnly: true
             - name: skills-github
               mountPath: /var/run/secrets/hermes-skills-github
               readOnly: true
@@ -237,6 +243,18 @@ spec:
           secret:
             secretName: hermes-bazarr
             defaultMode: 288
+            optional: true
+        - name: proxmox-api
+          secret:
+            secretName: hermes-proxmox
+            defaultMode: 288
+            optional: true
+            items:
+              - key: token
+                path: token
+        - name: proxmox-ca
+          configMap:
+            name: hermes-proxmox-ca
             optional: true
         - name: gateway-proxy-config
           configMap:

@@ -4,6 +4,7 @@ resources:
   - bitwarden-secrets.yaml
   - homeassistant-bitwarden.yaml
   - bazarr-bitwarden.yaml
+  - proxmox-bitwarden.yaml
   - skills-bitwarden.yaml
   - deploy.yaml
   - pvc.yaml
@@ -20,5 +21,8 @@ configMapGenerator:
   - name: hermes-gateway-proxy
     files:
       - gateway-nginx.conf
+  - name: hermes-proxmox-ca
+    files:
+      - pve-root-ca.pem
 generatorOptions:
   disableNameSuffixHash: true

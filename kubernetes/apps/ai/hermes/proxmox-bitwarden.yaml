@@ -1,0 +1,19 @@
+apiVersion: k8s.bitwarden.com/v1
+kind: BitwardenSecret
+metadata:
+  name: hermes-proxmox
+  namespace: default
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  labels:
+    app: hermes
+spec:
+  secretName: hermes-proxmox
+  organizationId: "9f7b77c1-18f7-4dc8-b252-b274015d6c40"
+  authToken:
+    secretName: bw-auth-token
+    secretKey: token
+  onlyMappedSecrets: true
+  map:
+    - bwSecretId: "ae5558d1-c2ed-4aa0-a019-b51401047f9c"
+      secretKeyName: token
