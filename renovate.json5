@@ -58,6 +58,15 @@
   customManagers: [
     {
       customType: 'regex',
+      description: 'Watch upstream stable Prowlarr releases without modifying the deployment',
+      managerFilePatterns: ['kubernetes/apps/default/prowlarr/IMAGE-MIGRATION.md'],
+      matchStrings: ['Reviewed upstream release: `(?<currentValue>v\\d+\\.\\d+\\.\\d+\\.\\d+)`'],
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'Prowlarr/Prowlarr',
+      versioningTemplate: 'loose',
+    },
+    {
+      customType: 'regex',
       description: 'Update Docker image tags in Kubernetes manifests',
       managerFilePatterns: [
         '/^kubernetes/(apps|games|infrastructure)/.*\\.ya?ml$/',
@@ -440,12 +449,26 @@
       automerge: false,
     },
     {
-      description: 'Hold prowlarr at verified stable release; review version and package_info together',
+      description: 'Keep Prowlarr image and package_info on the same reviewed stable release',
       matchDatasources: ['docker'],
       matchPackageNames: ['ghcr.io/home-operations/prowlarr'],
-      allowedVersions: '/^2\\.3\\.0\\.5236$/',
+      allowedVersions: '/^3\\.1\\.0\\.5799$/',
       pinDigests: true,
       automerge: false,
+    },
+    {
+      description: 'Open a standalone review PR when upstream publishes a stable Prowlarr release',
+      matchDatasources: ['github-releases'],
+      matchPackageNames: ['Prowlarr/Prowlarr'],
+      matchFileNames: ['kubernetes/apps/default/prowlarr/IMAGE-MIGRATION.md'],
+      allowedVersions: '/^v\\d+\\.\\d+\\.\\d+\\.\\d+$/',
+      ignoreUnstable: true,
+      automerge: false,
+      groupName: 'Prowlarr stable release review',
+      groupSlug: 'prowlarr-stable-release-review',
+      prBodyNotes: [
+        'This notification does not update the workload. For a rollout, verify the matching Home Operations image and update its tag/digest, package_info version, and image allowlist together.',
+      ],
     },
     {
       description: 'Review official Nextcloud33 FPM maintenance updates',

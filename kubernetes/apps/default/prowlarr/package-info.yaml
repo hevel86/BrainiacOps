@@ -8,5 +8,5 @@ data:
   package_info: |
     UpdateMethod=docker
     Branch=master
-    PackageVersion=2.3.0.5236
+    PackageVersion=3.1.0.5799
     PackageAuthor=[home-operations](https://github.com/home-operations)
