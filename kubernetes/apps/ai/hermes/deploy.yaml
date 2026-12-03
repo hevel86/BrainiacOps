@@ -181,6 +181,9 @@ spec:
             - name: bazarr-api
               mountPath: /var/run/secrets/hermes-bazarr
               readOnly: true
+            - name: mealie-api
+              mountPath: /var/run/secrets/hermes-mealie
+              readOnly: true
             - name: proxmox-api
               mountPath: /var/run/secrets/hermes-proxmox
               readOnly: true
@@ -244,6 +247,14 @@ spec:
             secretName: hermes-bazarr
             defaultMode: 288
             optional: true
+        - name: mealie-api
+          secret:
+            secretName: hermes-mealie
+            defaultMode: 288
+            optional: true
+            items:
+              - key: api-key
+                path: api-key
         - name: proxmox-api
           secret:
             secretName: hermes-proxmox
