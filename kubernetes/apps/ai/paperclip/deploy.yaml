@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: paperclip
-          image: ghcr.io/paperclipai/paperclip:2026.1202.0@sha256:ab6ee18e02ff5ea985339753dff3c1d5aec0318f1024be8e450d6f5ea71c0c57
+          image: ghcr.io/paperclipai/paperclip:2026.1207.0@sha256:587d4519df5ddeb56b1f23f69692211f959b6ce7ed64dab8c91e8bec89d114f2
           ports:
             - name: http
               containerPort: 3100
