@@ -181,6 +181,9 @@ spec:
             - name: bazarr-api
               mountPath: /var/run/secrets/hermes-bazarr
               readOnly: true
+            - name: audiobookshelf-api
+              mountPath: /var/run/secrets/hermes-audiobookshelf
+              readOnly: true
             - name: mealie-api
               mountPath: /var/run/secrets/hermes-mealie
               readOnly: true
@@ -240,6 +243,11 @@ spec:
         - name: skills-github
           secret:
             secretName: hermes-skills-github
+            defaultMode: 288
+            optional: true
+        - name: audiobookshelf-api
+          secret:
+            secretName: hermes-audiobookshelf
             defaultMode: 288
             optional: true
         - name: bazarr-api
