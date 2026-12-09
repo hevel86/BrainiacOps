@@ -4,6 +4,7 @@ resources:
   - bitwarden-secrets.yaml
   - homeassistant-bitwarden.yaml
   - bazarr-bitwarden.yaml
+  - audiobookshelf-bitwarden.yaml
   - mealie-bitwarden.yaml
   - proxmox-bitwarden.yaml
   - skills-bitwarden.yaml
