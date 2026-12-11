@@ -6,6 +6,8 @@ metadata:
     app: paperless-ngx
 spec:
   replicas: 1
+  # Allow the startup probe window plus time for scheduling and volume attachment.
+  progressDeadlineSeconds: 2400
   strategy:
     type: Recreate
   selector:
@@ -21,7 +23,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: paperless-ngx
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0
           ports:
             - containerPort: 8000
               name: http
@@ -62,6 +64,17 @@ spec:
               value: America/New_York
             - name: PAPERLESS_OCR_LANGUAGE
               value: eng
+          # Paperless applies migrations and rebuilds its search index before serving HTTP.
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: paperless.torquasmvo.com
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 180
           readinessProbe:
             httpGet:
               path: /
