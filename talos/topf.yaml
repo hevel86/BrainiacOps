@@ -1,6 +1,6 @@
 clusterName: talos-rao
 clusterEndpoint: https://10.0.0.30:6443
-talosVersion: v1.14.7
+talosVersion: v1.14.8
 kubernetesVersion: v1.37.4
 schematicId: '@schematic.yaml'
 secretsPath: talsecret.sops.yaml
