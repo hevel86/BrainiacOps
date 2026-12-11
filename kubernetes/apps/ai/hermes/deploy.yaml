@@ -27,7 +27,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       initContainers:
         - name: setup
-          image: nousresearch/hermes-agent:v1.0.0
+          image: nousresearch/hermes-agent:v1.0.2
           imagePullPolicy: IfNotPresent
           command:
             - /bin/bash
@@ -68,7 +68,7 @@ spec:
               readOnly: true
       containers:
         - name: hermes
-          image: nousresearch/hermes-agent:v1.0.0
+          image: nousresearch/hermes-agent:v1.0.2
           imagePullPolicy: IfNotPresent
           args:
             - gateway
