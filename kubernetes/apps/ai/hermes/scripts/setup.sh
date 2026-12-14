@@ -139,6 +139,16 @@ if [ -f "$HERMES_DATA/config.yaml" ]; then
     ' "$HERMES_DATA/config.yaml"
 fi
 
+# The gateway serves the browser workspace. Keep the public HTTPS origin
+# distinct from its in-pod listener and require the existing sign-in gate.
+if [[ -n "${WEBAPP_PUBLIC_URL:-}" ]]; then
+    export HERMES_HOME="$HERMES_DATA"
+    hermes config set webapp.public_url "$WEBAPP_PUBLIC_URL"
+    hermes config set webapp.host 0.0.0.0
+    hermes config set webapp.port 9120
+    hermes config set webapp.enabled true
+fi
+
 # 4. Persist shell environment for interactive / subshell sessions
 cat > "$HERMES_DATA/hermes.env" <<EOF
 export HOME="$HERMES_DATA"
