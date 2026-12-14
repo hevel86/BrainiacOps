@@ -68,7 +68,7 @@ spec:
               readOnly: true
       containers:
         - name: hermes
-          image: nousresearch/hermes-agent:v1.0.3
+          image: nousresearch/hermes-agent:v1.0.3-desktop@sha256:c055bd20d8078762fff363093621bef44326191a9e45f943796bf73fdee6929e
           imagePullPolicy: IfNotPresent
           args:
             - gateway
@@ -202,7 +202,7 @@ spec:
               memory: 2Gi
             limits:
               cpu: "2"
-              memory: 4Gi
+              memory: 6Gi
         - name: gateway-tls
           image: nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
           command: [nginx, -c, /etc/gateway/gateway-nginx.conf, -g, "daemon off;"]
