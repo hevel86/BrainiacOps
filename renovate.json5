@@ -431,14 +431,18 @@
       ],
     },
     {
-      description: 'Limit nousresearch/hermes-agent tags to stable semver releases',
-      matchDatasources: [
-        'docker',
-      ],
-      matchPackageNames: [
-        'nousresearch/hermes-agent',
-      ],
-      allowedVersions: '/^v\\d+\\.\\d+\\.\\d+$/',
+      description: 'Coordinate stable Hermes setup and desktop runtime updates',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['nousresearch/hermes-agent'],
+      matchFileNames: ['kubernetes/apps/ai/hermes/deploy.yaml'],
+      versioning: 'docker',
+      allowedVersions: '/^v[0-9]+[.][0-9]+[.][0-9]+(-desktop)?$/',
+      groupName: 'Hermes images',
+      groupSlug: 'hermes-images',
+      minimumGroupSize: 2,
+      ignoreUnstable: true,
+      automerge: false,
+      prBodyNotes: ['Verify matching setup and desktop versions and retain the desktop digest before merging.'],
     },
     {
       description: 'Hold radarr at verified stable release; review version and package_info together',
