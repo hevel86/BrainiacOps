@@ -7,6 +7,7 @@ resources:
   - audiobookshelf-bitwarden.yaml
   - mealie-bitwarden.yaml
   - proxmox-bitwarden.yaml
+  - truenas-bitwarden.yaml
   - skills-bitwarden.yaml
   - deploy.yaml
   - pvc.yaml
@@ -26,5 +27,8 @@ configMapGenerator:
   - name: hermes-proxmox-ca
     files:
       - pve-root-ca.pem
+  - name: hermes-truenas-tls
+    files:
+      - truenas-leaf.pem
 generatorOptions:
   disableNameSuffixHash: true

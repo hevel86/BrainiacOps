@@ -189,6 +189,12 @@ spec:
             - name: audiobookshelf-api
               mountPath: /var/run/secrets/hermes-audiobookshelf
               readOnly: true
+            - name: truenas-api
+              mountPath: /var/run/secrets/hermes-truenas
+              readOnly: true
+            - name: truenas-tls
+              mountPath: /etc/hermes/truenas
+              readOnly: true
             - name: mealie-api
               mountPath: /var/run/secrets/hermes-mealie
               readOnly: true
@@ -259,6 +265,18 @@ spec:
           secret:
             secretName: hermes-bazarr
             defaultMode: 288
+            optional: true
+        - name: truenas-api
+          secret:
+            secretName: hermes-truenas
+            defaultMode: 288
+            optional: true
+            items:
+              - key: api-key
+                path: api-key
+        - name: truenas-tls
+          configMap:
+            name: hermes-truenas-tls
             optional: true
         - name: mealie-api
           secret:
