@@ -183,6 +183,9 @@ spec:
             - name: talos-reader
               mountPath: /var/run/secrets/hermes-talos-reader
               readOnly: true
+            - name: lidarr-api
+              mountPath: /var/run/secrets/hermes-lidarr
+              readOnly: true
             - name: bazarr-api
               mountPath: /var/run/secrets/hermes-bazarr
               readOnly: true
@@ -272,6 +275,14 @@ spec:
             secretName: hermes-audiobookshelf
             defaultMode: 288
             optional: true
+        - name: lidarr-api
+          secret:
+            secretName: hermes-lidarr
+            defaultMode: 288
+            optional: true
+            items:
+              - key: api-key
+                path: api-key
         - name: bazarr-api
           secret:
             secretName: hermes-bazarr
