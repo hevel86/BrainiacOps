@@ -7,7 +7,7 @@ metadata:
   labels:
     app: sonarr
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: sonarr.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: sonarr.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.228

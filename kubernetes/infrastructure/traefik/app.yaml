@@ -66,7 +66,7 @@ spec:
         service:
           enabled: true
           annotations:
-            external-dns.alpha.kubernetes.io/hostname: traefik.torquasmvo.internal
+            external-dns.kubernetes.io/hostname: traefik.torquasmvo.internal
           spec:
             type: LoadBalancer
             loadBalancerIP: 10.0.0.200   # pick a free IP in your MetalLB pool

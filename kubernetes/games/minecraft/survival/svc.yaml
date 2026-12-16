@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: minecraft-survival
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: minecraft-survival.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: minecraft-survival.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: "10.0.0.211" # Add this line

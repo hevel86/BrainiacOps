@@ -6,7 +6,7 @@ metadata:
   name: seerr
   namespace: default
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: seerr.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: seerr.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.219

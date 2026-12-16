@@ -40,7 +40,7 @@ spec:
           service:
             type: LoadBalancer
             annotations:
-              external-dns.alpha.kubernetes.io/hostname: goldilocks.torquasmvo.internal
+              external-dns.kubernetes.io/hostname: goldilocks.torquasmvo.internal
               metallb.io/loadBalancerIPs: 10.0.0.245
   destination:
     server: https://kubernetes.default.svc

@@ -6,7 +6,7 @@ metadata:
   labels:
     app: tracearr
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: tracearr.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: tracearr.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.242

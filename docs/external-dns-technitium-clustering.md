@@ -144,7 +144,7 @@ Add to LoadBalancer services that need DNS records.
 metadata:
   name: plex
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: plex.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: plex.torquasmvo.internal
 ```
 
 **Services to annotate:**

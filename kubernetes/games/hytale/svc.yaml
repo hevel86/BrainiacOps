@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: hytale
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: hytale.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: hytale.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: "10.0.0.220"

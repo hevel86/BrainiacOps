@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: transmission
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: transmission.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: transmission.torquasmvo.internal
 spec:
   selector:
     app: transmission

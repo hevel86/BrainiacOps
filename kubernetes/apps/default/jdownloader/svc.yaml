@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: jdownloader-service
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: jdownloader-service.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: jdownloader-service.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.233
