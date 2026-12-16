@@ -344,7 +344,7 @@ Use the [node enrollment checklist](talos/README.md#adding-or-replacing-a-node).
 2. GitHub Actions runs kubeconform validation
 3. Review and merge PR
 4. Before merging a Talos/TOPF change, follow the [TOPF validation workflow](talos/TOPF.md); review whether the merge can activate a Tuppr rollout.
-5. If Argo CD version changed: manually run `kubectl apply -k kubernetes/bootstrap/argocd-install`
+5. Argo CD upgrades require separate approval. Follow the [bootstrap runbook](kubernetes/bootstrap/README.md): verify adoption, review the diff, then manually sync the reviewed revision without pruning. Never auto-sync this root.
 
 ## Common Issues
 

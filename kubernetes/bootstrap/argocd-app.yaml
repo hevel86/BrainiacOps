@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+  # Bootstrap root: deliberately no cascading resource deletion finalizer.
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/hevel86/BrainiacOps
+    targetRevision: master
+    path: kubernetes/bootstrap/argocd-install
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    # No automated block: compare continuously, sync only on explicit approval.
+    syncOptions:
+      - ServerSideApply=true
+      - FailOnSharedResource=true

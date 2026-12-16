@@ -180,14 +180,14 @@ Deploy Argo CD to the `argocd` namespace:
 kubectl apply -f kubernetes/bootstrap/argocd-namespace.yaml
 
 # Deploy Argo CD (pulls from upstream via Kustomize)
-kubectl apply -k kubernetes/bootstrap/argocd-install
+kubectl apply --server-side -k kubernetes/bootstrap/argocd-install
 ```
 
-**⚠️ Important:** Argo CD updates are **manual**. When Renovate updates the version in `kubernetes/bootstrap/argocd-install`, you must manually run the `kubectl apply -k ...` command above to apply the update. Argo CD does not self-manage its own installation.
+**Fresh installs only:** Existing clusters should skip the install above and follow the [one-time adoption and recovery procedure](../kubernetes/bootstrap/README.md). Once adopted, upgrades require an approved manual sync of the `argocd` Application, not a bootstrap reinstallation.
 
 **What happens:**
 - Creates `argocd` namespace
-- Deploys Argo CD v3.1.9 from upstream (github.com/argoproj/argo-cd)
+- Deploys the upstream HA version pinned in `kubernetes/bootstrap/argocd-install`
 - Starts Argo CD server, application controller, repo server, and other components
 
 **Wait for Argo CD to be ready:**
@@ -201,6 +201,8 @@ kubectl get pods -n argocd
 ```
 
 Expected output: All Argo CD pods in `Running` state.
+
+Once the controller, repo-server and server are ready, follow the [bootstrap runbook](../kubernetes/bootstrap/README.md) to register `kubernetes/bootstrap/argocd-app.yaml` before seeding the infrastructure parent.
 
 ### Step 3: Deploy Infrastructure
 
