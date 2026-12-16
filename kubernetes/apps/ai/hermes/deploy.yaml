@@ -204,6 +204,9 @@ spec:
             - name: proxmox-ca
               mountPath: /etc/hermes/proxmox
               readOnly: true
+            - name: gitea-issues
+              mountPath: /var/run/secrets/hermes-gitea-issues
+              readOnly: true
             - name: skills-github
               mountPath: /var/run/secrets/hermes-skills-github
               readOnly: true
@@ -251,6 +254,14 @@ spec:
               mountPath: /var/run/secrets/kubernetes.io/serviceaccount
               readOnly: true
       volumes:
+        - name: gitea-issues
+          secret:
+            secretName: hermes-gitea-issues
+            defaultMode: 288
+            optional: true
+            items:
+              - key: token
+                path: token
         - name: skills-github
           secret:
             secretName: hermes-skills-github
