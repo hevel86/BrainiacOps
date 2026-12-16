@@ -56,7 +56,7 @@ spec:
             type: LoadBalancer
             loadBalancerIP: 10.0.0.230
             annotations:
-              external-dns.alpha.kubernetes.io/hostname: prometheus.torquasmvo.internal
+              external-dns.kubernetes.io/hostname: prometheus.torquasmvo.internal
         alertmanager:
           templateFiles:
             ntfy.tmpl: |
@@ -108,7 +108,7 @@ spec:
             type: LoadBalancer
             loadBalancerIP: 10.0.0.231
             annotations:
-              external-dns.alpha.kubernetes.io/hostname: alertmanager.torquasmvo.internal
+              external-dns.kubernetes.io/hostname: alertmanager.torquasmvo.internal
         grafana:
           replicas: 1
           admin:
@@ -125,7 +125,7 @@ spec:
             type: LoadBalancer
             loadBalancerIP: 10.0.0.232
             annotations:
-              external-dns.alpha.kubernetes.io/hostname: grafana.torquasmvo.internal
+              external-dns.kubernetes.io/hostname: grafana.torquasmvo.internal
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring

@@ -6,7 +6,7 @@ metadata:
   labels:
     app: listenarr
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: listenarr.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: listenarr.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.244

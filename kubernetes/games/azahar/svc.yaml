@@ -4,7 +4,7 @@ metadata:
   name: azahar
   namespace: default
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: azahar.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: azahar.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.222

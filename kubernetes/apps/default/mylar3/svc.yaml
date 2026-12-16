@@ -5,7 +5,7 @@ kind: Service
 metadata:
   name: mylar3
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: mylar3.torquasmvo.internal
+    external-dns.kubernetes.io/hostname: mylar3.torquasmvo.internal
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.229
