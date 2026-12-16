@@ -92,8 +92,12 @@ To bootstrap a new cluster with this GitOps setup, follow these steps:
 # 1. Create the Argo CD namespace
 kubectl apply -f kubernetes/bootstrap/argocd-namespace.yaml
 
-# 2. Install Argo CD
-kubectl apply -k kubernetes/bootstrap/argocd-install
+# 2. Fresh install only. Wait for readiness before registering self-management.
+kubectl apply --server-side -k kubernetes/bootstrap/argocd-install
+kubectl -n argocd rollout status statefulset/argocd-application-controller --timeout=5m
+kubectl -n argocd rollout status deployment/argocd-repo-server --timeout=5m
+kubectl -n argocd rollout status deployment/argocd-server --timeout=5m
+kubectl apply -f kubernetes/bootstrap/argocd-app.yaml
 
 # 3. Seed the infrastructure app-of-apps
 kubectl apply -f kubernetes/bootstrap/infrastructure-app.yaml
@@ -103,7 +107,7 @@ kubectl apply -f kubernetes/bootstrap/apps-app.yaml
 kubectl apply -f kubernetes/bootstrap/apps-external-app.yaml
 ```
 
-Once these steps are completed, Argo CD will take over and continuously reconcile the state of the cluster with the manifests in this repository.
+For an existing installation, follow the [adoption and recovery runbook](kubernetes/bootstrap/README.md) instead. Argo CD's own Application uses manual sync, not automatic upgrades.
 
 **For comprehensive deployment instructions, troubleshooting, and operational guidance, see [deployment.md](docs/deployment.md).**
 
