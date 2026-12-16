@@ -1,8 +1,8 @@
 # Kubernetes Service IP Addresses
 
-Last updated: 2026-11-24 UTC
+Last updated: 2026-12-16 UTC
 MetalLB pool: 10.0.0.150-10.0.0.250
-MetalLB IPs: total=101 used=42 free=59
+MetalLB IPs: total=101 used=43 free=58
 
 | Service | Namespace | IP Address |
 | :------ | :-------- | :--------- |
@@ -33,6 +33,7 @@ MetalLB IPs: total=101 used=42 free=59
 | sonarr | default | 10.0.0.228 |
 | mylar3 | default | 10.0.0.229 |
 | jdownloader-service | default | 10.0.0.233 |
+| lidarr | default | 10.0.0.234 |
 | vikunja | default | 10.0.0.235 |
 | stirling-pdf | default | 10.0.0.236 |
 | it-tools | default | 10.0.0.237 |
