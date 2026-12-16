@@ -3,8 +3,13 @@ kind: Service
 metadata:
   name: lidarr
   namespace: default
+  labels:
+    app: lidarr
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: lidarr.torquasmvo.internal
 spec:
-  type: ClusterIP
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.234
   selector:
     app: lidarr
   ports:
