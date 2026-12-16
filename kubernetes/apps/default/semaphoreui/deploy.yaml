@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: semaphore
-          image: semaphoreui/semaphore:v2.20.24
+          image: semaphoreui/semaphore:v2.20.26
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
