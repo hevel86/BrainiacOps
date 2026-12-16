@@ -8,6 +8,7 @@ resources:
   - mealie-bitwarden.yaml
   - proxmox-bitwarden.yaml
   - truenas-bitwarden.yaml
+  - gitea-issues-bitwarden.yaml
   - skills-bitwarden.yaml
   - deploy.yaml
   - pvc.yaml
