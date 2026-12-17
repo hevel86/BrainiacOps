@@ -1,0 +1,19 @@
+apiVersion: k8s.bitwarden.com/v1
+kind: BitwardenSecret
+metadata:
+  name: hermes-prowlarr
+  namespace: default
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  labels:
+    app: hermes
+spec:
+  secretName: hermes-prowlarr
+  organizationId: "9f7b77c1-18f7-4dc8-b252-b274015d6c40"
+  authToken:
+    secretName: bw-auth-token
+    secretKey: token
+  onlyMappedSecrets: true
+  map:
+    - bwSecretId: "3fb19ae0-8477-411c-9ed3-b523001cdd31"
+      secretKeyName: api-key

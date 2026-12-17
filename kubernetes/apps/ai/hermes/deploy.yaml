@@ -186,6 +186,9 @@ spec:
             - name: lidarr-api
               mountPath: /var/run/secrets/hermes-lidarr
               readOnly: true
+            - name: prowlarr-api
+              mountPath: /var/run/secrets/hermes-prowlarr
+              readOnly: true
             - name: bazarr-api
               mountPath: /var/run/secrets/hermes-bazarr
               readOnly: true
@@ -278,6 +281,14 @@ spec:
         - name: lidarr-api
           secret:
             secretName: hermes-lidarr
+            defaultMode: 288
+            optional: true
+            items:
+              - key: api-key
+                path: api-key
+        - name: prowlarr-api
+          secret:
+            secretName: hermes-prowlarr
             defaultMode: 288
             optional: true
             items:
