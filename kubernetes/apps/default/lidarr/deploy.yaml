@@ -25,6 +25,33 @@ spec:
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: prepare-music
+          image: docker.io/library/busybox:1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              umask 007
+              cd /music
+              for dir in library incoming review; do
+                test ! -L "$dir"
+                mkdir -p "$dir"
+                probe=$(mktemp "$dir/.lidarr-check.XXXXXX")
+                trap 'rm -f "$probe"' EXIT
+                printf '%s' "$probe" > "$probe"
+                test "$(cat "$probe")" = "$probe"
+                rm "$probe"
+                trap - EXIT
+                echo "$dir: write, read and cleanup passed"
+              done
+          volumeMounts:
+            - name: music
+              mountPath: /music
       containers:
         - name: lidarr
           # Verify against an upstream stable release before accepting any bump.
@@ -48,6 +75,8 @@ spec:
             # Review only. Never index this volume in a family player.
             - name: review
               mountPath: /review
+            - name: music
+              mountPath: /music
           startupProbe:
             httpGet:
               path: /ping
@@ -71,3 +100,6 @@ spec:
         - name: review
           persistentVolumeClaim:
             claimName: lidarr-review
+        - name: music
+          persistentVolumeClaim:
+            claimName: lidarr-music

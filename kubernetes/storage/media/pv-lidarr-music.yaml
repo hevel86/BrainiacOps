@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lidarr-music
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  capacity:
+    storage: 1Ti  # Binding size only; enforce quotas on the NAS.
+  accessModes: ["ReadWriteMany"]
+  volumeMode: Filesystem
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: default
+    name: lidarr-music
+  nfs:
+    server: truenas1-nfs.torquasmvo.internal
+    path: /mnt/media/music-managed
+    readOnly: false
