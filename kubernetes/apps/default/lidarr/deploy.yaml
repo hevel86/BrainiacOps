@@ -77,6 +77,10 @@ spec:
               mountPath: /review
             - name: music
               mountPath: /music
+            # Match SABnzbd's category path without exposing other downloads.
+            - name: downloads
+              mountPath: /downloads/music
+              subPath: music
           startupProbe:
             httpGet:
               path: /ping
@@ -103,3 +107,6 @@ spec:
         - name: music
           persistentVolumeClaim:
             claimName: lidarr-music
+        - name: downloads
+          persistentVolumeClaim:
+            claimName: sabnzbd-downloads-pvc
