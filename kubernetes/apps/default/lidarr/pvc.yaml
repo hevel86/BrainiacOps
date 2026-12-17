@@ -25,3 +25,19 @@ spec:
   resources:
     requests:
       storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lidarr-music
+  namespace: default
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  accessModes: ["ReadWriteMany"]
+  volumeMode: Filesystem
+  storageClassName: ""
+  volumeName: lidarr-music
+  resources:
+    requests:
+      storage: 1Ti
