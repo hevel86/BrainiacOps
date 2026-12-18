@@ -21,6 +21,7 @@ resources:
 configMapGenerator:
   - name: hermes-scripts
     files:
+      - scripts/prepare-volume.py
       - scripts/setup.sh
       - scripts/git-askpass.sh
   - name: hermes-proxmox-ca
