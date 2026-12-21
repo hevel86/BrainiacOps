@@ -29,7 +29,7 @@ spec:
         # Only this non-root initializer sees the PVC root. The other mounts
         # leave its fsGroup/setgid permissions intact for OnRootMismatch.
         - name: prepare-volume
-          image: nousresearch/hermes-agent:v1.0.7
+          image: nousresearch/hermes-agent:v1.0.8
           imagePullPolicy: IfNotPresent
           command: [python3, -IS, /tmp/scripts/prepare-volume.py, /volume]
           securityContext:
@@ -52,7 +52,7 @@ spec:
               mountPath: /var/run/secrets/kubernetes.io/serviceaccount
               readOnly: true
         - name: setup
-          image: nousresearch/hermes-agent:v1.0.7
+          image: nousresearch/hermes-agent:v1.0.8
           imagePullPolicy: IfNotPresent
           command:
             - /bin/bash
@@ -96,7 +96,7 @@ spec:
               readOnly: true
       containers:
         - name: hermes
-          image: nousresearch/hermes-agent:v1.0.7-desktop@sha256:469f3f9bdd6f7c38d315b791571778252f1da2209691952358f9577d4dce9604
+          image: nousresearch/hermes-agent:v1.0.8-desktop@sha256:5b209dabce016bec5c3d251b758121cea6e7f91bad7cd6c69b725b51e614a784
           imagePullPolicy: IfNotPresent
           args:
             - gateway
