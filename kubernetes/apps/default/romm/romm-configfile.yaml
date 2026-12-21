@@ -85,10 +85,25 @@ data:
       enabled: true
       containers:
         - protocol: webstation
-          label: Brainiac 3DS
+          label: Brainiac Webstation
           host: https://romm-webstation.tailca892.ts.net
           broker_host: http://romm-webstation.default.svc
           subfolder: /streaming
           library_path: /romm/library
           platforms:
+            arcade: retroarch
+            nes: retroarch
+            snes: retroarch
+            virtualboy: retroarch
+            n64: retroarch
+            gb: retroarch
+            gbc: retroarch
+            gba: retroarch
+            nds: retroarch
             3ds: azahar
+            dc: flycast
+            psx: duckstation
+            ps2: pcsx2
+            psp: ppsspp
+            ngc: dolphin
+            wii: dolphin
