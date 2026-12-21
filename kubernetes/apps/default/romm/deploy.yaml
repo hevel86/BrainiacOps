@@ -24,8 +24,7 @@ spec:
         app.kubernetes.io/component: web
     spec:
       # This initContainer runs before the main app container.
-      # It copies the default config.yml into the persistent volume if it doesn't exist.
-      # This prevents overwriting user changes on subsequent pod restarts.
+      # Every start replaces config.yml with the Git-managed copy.
       initContainers:
         - name: init-config
           image: busybox:1.38
@@ -53,6 +52,11 @@ spec:
             - secretRef:
                 name: romm-secrets
           env:
+            - name: STREAMING_BROKER_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: romm-streaming
+                  key: STREAMING_BROKER_SECRET
             - name: DB_PASSWD
               valueFrom:
                 secretKeyRef:

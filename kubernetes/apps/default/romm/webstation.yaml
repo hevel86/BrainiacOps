@@ -55,7 +55,7 @@ spec:
             - name: BROKER_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: romm-secrets
+                  name: romm-streaming
                   key: STREAMING_BROKER_SECRET
           volumeMounts:
             - name: config

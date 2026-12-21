@@ -1,0 +1,16 @@
+---
+apiVersion: k8s.bitwarden.com/v1
+kind: BitwardenSecret
+metadata:
+  name: romm-streaming
+  namespace: default
+spec:
+  secretName: romm-streaming
+  organizationId: "9f7b77c1-18f7-4dc8-b252-b274015d6c40"
+  onlyMappedSecrets: true
+  authToken:
+    secretName: bw-auth-token
+    secretKey: token
+  map:
+    - bwSecretId: "b56dd961-3e46-4de4-83e4-b5270137a4c5"
+      secretKeyName: STREAMING_BROKER_SECRET

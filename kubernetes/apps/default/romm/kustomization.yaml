@@ -10,3 +10,4 @@ resources:
   - romm-configfile.yaml
   - svc.yaml
   - webstation.yaml
+  - streaming-bitwarden.yaml
