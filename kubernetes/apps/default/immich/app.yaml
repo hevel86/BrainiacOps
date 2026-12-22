@@ -38,9 +38,6 @@ spec:
     targetRevision: "0.14.0"
     helm:
       releaseName: immich
-      # TODO: Remove once the chart renders with schema validation enabled.
-      # Helm 4.3.3 rejects the remote $ref: https://github.com/immich-app/immich-charts/issues/428
-      skipSchemaValidation: true
       values: |
         controllers:
           main:
