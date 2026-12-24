@@ -35,6 +35,22 @@ only the scripts ConfigMap and Deployment should differ. Block competing syncs.
    successful authenticated Desktop requests each time. Compare inode/mtime and
    audit events; verify no renewed sign-in prompt. Do not log cookie values.
 
+## Gitea administration credential
+
+Keep administrative access separate from the routine issues client. Only the main
+Hermes container mounts the optional read-only token file at
+`/var/run/secrets/hermes-gitea-admin/token`. This is standing administrative
+access for processes in that container; file permissions do not limit API scope.
+Never log the token, copy it to consumers, or use it in scheduled sync jobs.
+
+Sync only `BitwardenSecret/hermes-gitea-admin` first and verify a fresh
+`SuccessfulSync=True`. After separate rollout approval, sync the Deployment,
+verify readiness, then check the expected `hermes-admin` identity and an
+admin-only read over verified HTTPS without logging credentials or user lists.
+If identity or rights differ, stop. For emergency revocation invalidate the token
+in Gitea first. To retire access, remove the mount and volume, verify rollout,
+then remove the dedicated mapping and confirm cleanup. Preserve the issues client.
+
 ## Recovery
 
 If the scripts or initializer fail, stop and inspect before retrying. A failed

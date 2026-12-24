@@ -11,6 +11,7 @@ resources:
   - proxmox-bitwarden.yaml
   - truenas-bitwarden.yaml
   - gitea-issues-bitwarden.yaml
+  - gitea-admin-bitwarden.yaml
   - skills-bitwarden.yaml
   - deploy.yaml
   - pvc.yaml
