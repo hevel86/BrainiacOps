@@ -229,6 +229,9 @@ spec:
             - name: gitea-issues
               mountPath: /var/run/secrets/hermes-gitea-issues
               readOnly: true
+            - name: gitea-admin
+              mountPath: /var/run/secrets/hermes-gitea-admin
+              readOnly: true
             - name: skills-github
               mountPath: /var/run/secrets/hermes-skills-github
               readOnly: true
@@ -245,6 +248,14 @@ spec:
         - name: gitea-issues
           secret:
             secretName: hermes-gitea-issues
+            defaultMode: 288
+            optional: true
+            items:
+              - key: token
+                path: token
+        - name: gitea-admin
+          secret:
+            secretName: hermes-gitea-admin
             defaultMode: 288
             optional: true
             items:
