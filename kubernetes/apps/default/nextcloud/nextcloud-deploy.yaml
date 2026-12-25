@@ -21,7 +21,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: nextcloud
-          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:08f601a02d0a983e9fc0b76f159cc30c25f62c746ac9f00f9ede8ef2dd30a7c0
+          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:836e01b9d5deb0d63ed323a21e28cfad1d877f4df8a1951b2b5b071e2bd14c2c
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsUser: 1000
@@ -184,7 +184,7 @@ spec:
             periodSeconds: 20
             failureThreshold: 5
         - name: cron
-          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:08f601a02d0a983e9fc0b76f159cc30c25f62c746ac9f00f9ede8ef2dd30a7c0
+          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:836e01b9d5deb0d63ed323a21e28cfad1d877f4df8a1951b2b5b071e2bd14c2c
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsUser: 1000
@@ -256,7 +256,7 @@ spec:
       enableServiceLinks: false
       initContainers:
         - name: prepare-webroot
-          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:08f601a02d0a983e9fc0b76f159cc30c25f62c746ac9f00f9ede8ef2dd30a7c0
+          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:836e01b9d5deb0d63ed323a21e28cfad1d877f4df8a1951b2b5b071e2bd14c2c
           command:
             - /bin/sh
             - -ec
@@ -283,7 +283,7 @@ spec:
             limits:
               memory: 64Mi
         - name: upgrade-nextcloud
-          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:08f601a02d0a983e9fc0b76f159cc30c25f62c746ac9f00f9ede8ef2dd30a7c0
+          image: docker.io/library/nextcloud:33.0.12-fpm@sha256:836e01b9d5deb0d63ed323a21e28cfad1d877f4df8a1951b2b5b071e2bd14c2c
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsUser: 1000
