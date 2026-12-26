@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: mylar3
-          image: lscr.io/linuxserver/mylar3:latest@sha256:7f62d9e2a1a37a8e4ce7ff4aee77f029cf9a753e239e5a7a69f6fd1dd77856b1
+          image: lscr.io/linuxserver/mylar3:latest@sha256:14edec2bf3f3ee2c074452f64fc40926666d0474b3d9b30e860b5616eeaf5bb8
           ports:
             - containerPort: 8090
           env:
