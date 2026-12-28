@@ -47,6 +47,10 @@ spec:
               mountPath: /data/movies
             - name: tv
               mountPath: /data/tv
+            - name: music
+              mountPath: /data/music
+              subPath: library
+              readOnly: true
             - name: zfstranscode
               mountPath: /scratch
             - name: lily
@@ -87,6 +91,10 @@ spec:
         - name: tv
           persistentVolumeClaim:
             claimName: media-tv-pvc
+        - name: music
+          persistentVolumeClaim:
+            claimName: lidarr-music
+            readOnly: true
         - name: zfstranscode
           persistentVolumeClaim:
             claimName: plex-zfstranscode-pvc
