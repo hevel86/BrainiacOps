@@ -20,7 +20,7 @@ spec:
       # container restarts, so save the clean pod network state once per pod.
       initContainers:
         - name: capture-cluster-dns
-          image: haugene/transmission-openvpn:5.5.2
+          image: haugene/transmission-openvpn:5.5.3
           imagePullPolicy: IfNotPresent
           command:
             - /bin/bash
@@ -34,7 +34,7 @@ spec:
               mountPath: /resolver
       containers:
         - name: transmission-vpn
-          image: haugene/transmission-openvpn:5.5.2
+          image: haugene/transmission-openvpn:5.5.3
           imagePullPolicy: IfNotPresent
           # Restore CoreDNS and the pod's original default route before provider
           # setup. OpenVPN can replace DNS and remove the route again after the
