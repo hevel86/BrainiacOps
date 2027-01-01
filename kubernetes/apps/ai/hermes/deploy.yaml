@@ -226,6 +226,9 @@ spec:
             - name: proxmox-ca
               mountPath: /etc/hermes/proxmox
               readOnly: true
+            - name: minecraft-ssh
+              mountPath: /var/run/secrets/hermes-minecraft
+              readOnly: true
             - name: gitea-issues
               mountPath: /var/run/secrets/hermes-gitea-issues
               readOnly: true
@@ -245,6 +248,14 @@ spec:
       volumes:
         - name: prepare-no-token
           emptyDir: {}
+        - name: minecraft-ssh
+          secret:
+            secretName: hermes-minecraft
+            defaultMode: 288  # 0440, root:fsGroup
+            optional: true
+            items:
+              - key: id_ed25519
+                path: id_ed25519
         - name: gitea-issues
           secret:
             secretName: hermes-gitea-issues

@@ -10,6 +10,7 @@ resources:
   - mealie-bitwarden.yaml
   - proxmox-bitwarden.yaml
   - truenas-bitwarden.yaml
+  - minecraft-bitwarden.yaml
   - gitea-issues-bitwarden.yaml
   - gitea-admin-bitwarden.yaml
   - skills-bitwarden.yaml

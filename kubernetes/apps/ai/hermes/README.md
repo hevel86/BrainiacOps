@@ -51,6 +51,23 @@ If identity or rights differ, stop. For emergency revocation invalidate the toke
 in Gitea first. To retire access, remove the mount and volume, verify rollout,
 then remove the dedicated mapping and confirm cleanup. Preserve the issues client.
 
+## Minecraft launcher version check
+
+`hermes-minecraft` maps one Bitwarden item to `id_ed25519`. Sync the
+BitwardenSecret alone first and confirm `SuccessfulSync=True`. The optional
+read-only directory `/var/run/secrets/hermes-minecraft` keeps the gateway
+available if the key is missing. The projected key is root-owned, mode 0440,
+readable via fsGroup 1000. Do not copy it to the persistent home.
+
+All profiles share this runtime. Enforce version-only access on the client
+using a dedicated restricted key and forced Prism version command, no shell
+or forwarding. Verify the pinned host and public fingerprint before use.
+After separate approval for the single-pod Recreate rollout, confirm both
+an inventory request and an unrelated identity request return only the Prism
+version. If either fails, stop. Rotate through Bitwarden and verify projection
+and the new public fingerprint. Revoke the client authorization first, then
+remove the mount and volume, roll out, and retire the mapping and item.
+
 ## Recovery
 
 If the scripts or initializer fail, stop and inspect before retrying. A failed
